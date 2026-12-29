@@ -1,0 +1,65 @@
+{
+  "name": "tourist-map",
+  "version": "1.0.1",
+  "description": "旅图 - 旅游地图与行程规划桌面软件",
+  "main": "src/main.js",
+  "author": "MapleLeaf",
+  "license": "MIT",
+  "lvturUpdate": {
+    "owner": "sbit-clude",
+    "repo": "lvtur-tourist-map"
+  },
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis",
+    "build:portable": "electron-builder --win portable",
+    "build:license": "electron-builder --projectDir license-tool --win portable"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.mapleleaf.touristmap",
+    "productName": "旅图旅游地图",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "artifactName": "旅图旅游地图-${version}-安装包.exe",
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "旅图旅游地图",
+      "uninstallDisplayName": "旅图旅游地图",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true
+    },
+    "portable": {
+      "artifactName": "旅图旅游地图.exe"
+    }
+  }
+}
