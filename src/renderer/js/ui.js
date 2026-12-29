@@ -1258,6 +1258,20 @@ function bindEvents() {
     if (e.key === 'Escape' && modal && !modal.hidden) closeKeyModal();
     const um = $('#updateModal');
     if (e.key === 'Escape' && um && !um.hidden) um.hidden = true;
+    const hm = $('#helpModal');
+    if (e.key === 'Escape' && hm && !hm.hidden) hm.hidden = true;
+  });
+
+  // 使用帮助
+  const closeHelpModal = () => { const hm = $('#helpModal'); if (hm) hm.hidden = true; };
+  $('#openHelpBtn').addEventListener('click', () => { const hm = $('#helpModal'); if (hm) hm.hidden = false; });
+  $('#helpModalClose').addEventListener('click', closeHelpModal);
+  $('#helpModalOk').addEventListener('click', closeHelpModal);
+  $('#helpModal').addEventListener('click', (e) => {
+    if (e.target === $('#helpModal')) closeHelpModal();
+  });
+  $('#helpGithubBtn').addEventListener('click', () => {
+    openUpdateLink('https://github.com/sbit-clude/lvtur-tourist-map');
   });
 
   // 检查更新

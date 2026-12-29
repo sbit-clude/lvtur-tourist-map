@@ -34,7 +34,7 @@ function buildProjectData() {
   return {
     format: PROJECT_FORMAT,
     version: PROJECT_VERSION,
-    app: '旅图 V1.0.1',
+    app: '旅图 V1.0.2',
     exportedAt: new Date().toISOString(),
     city: state.city || null,
     plan: state.plan,
