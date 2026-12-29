@@ -1,0 +1,41 @@
+{
+  "name": "lvtur-license-tool",
+  "version": "1.0.0",
+  "description": "旅图旅游地图离线激活码生成工具",
+  "main": "main.js",
+  "author": "MapleLeaf",
+  "private": true,
+  "devDependencies": {
+    "electron": "33.4.11"
+  },
+  "build": {
+    "appId": "com.mapleleaf.lvtur.license",
+    "productName": "旅图注册工具",
+    "directories": {
+      "output": "../dist-license",
+      "buildResources": "../build"
+    },
+    "files": [
+      "index.html",
+      "main.js",
+      "preload.js",
+      "private-key.pem",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "../build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "旅图注册工具.exe"
+    }
+  }
+}
